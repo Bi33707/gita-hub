@@ -64,6 +64,7 @@ footer{padding:25px;color:#a04b79;font-size:13px}
 </button>
 
 <p id="message">Scegli la tua prossima avventura!</p>
+<div id="results"></div>
 <ul id="favorites"></ul>
 </div>
 </main>
@@ -221,6 +222,80 @@ if ("serviceWorker" in navigator) {
   });
 }
   
+
+async function searchDestination(){
+  const place = getDestination();
+  const message = document.getElementById("message");
+  const results = document.getElementById("results");
+  const lang = document.getElementById("language").value;
+
+  if(!place){
+    message.textContent = currentLanguage().empty;
+    return;
+  }
+
+  message.textContent = "🐼 Sto cercando informazioni...";
+  results.innerHTML = "";
+
+  try {
+    const url = "https://" + lang +
+      ".wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
+      encodeURIComponent(place) + "&format=json&origin=*";
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if(!data.query.search.length){
+      message.textContent = "Nessuna destinazione trovata.";
+      return;
+    }
+
+    const title = data.query.search[0].title;
+
+    const infoUrl = "https://" + lang +
+      ".wikipedia.org/api/rest_v1/page/summary/" +
+      encodeURIComponent(title);
+
+    const infoResponse = await fetch(infoUrl);
+    const info = await infoResponse.json();
+
+    const heading = document.createElement("h2");
+    heading.textContent = info.title;
+    results.appendChild(heading);
+
+    if(info.thumbnail){
+      const img = document.createElement("img");
+      img.src = info.thumbnail.source;
+      img.alt = info.title;
+      img.style.width = "100%";
+      img.style.borderRadius = "15px";
+      results.appendChild(img);
+    }
+
+    const description = document.createElement("p");
+    description.textContent = info.extract ||
+      "Informazioni non disponibili.";
+    results.appendChild(description);
+
+    const map = document.createElement("button");
+    map.textContent = "🗺️ Apri su Google Maps";
+    map.onclick = () => window.open(
+      "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(place), "_blank"
+    );
+    results.appendChild(map);
+
+    const source = document.createElement("p");
+    source.textContent = "Fonte: Wikipedia";
+    results.appendChild(source);
+
+    message.textContent = "🐼 Ecco la tua destinazione!";
+  } catch(error) {
+    message.textContent =
+      "Problema di connessione. Riprova tra poco.";
+  }
+}
+
 </script>
 </body>
 </html>
