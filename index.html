@@ -289,6 +289,38 @@ async function searchDestination(){
     source.textContent = "Fonte: Wikipedia";
     results.appendChild(source);
 
+   
+    const attractionsUrl = "https://" + lang +
+      ".wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
+      encodeURIComponent(place + " monumenti attrazioni turistiche") +
+      "&format=json&origin=*&srlimit=5";
+
+    const attractionsResponse = await fetch(attractionsUrl);
+    const attractionsData = await attractionsResponse.json();
+
+    const section = document.createElement("div");
+    const heading2 = document.createElement("h2");
+    heading2.textContent = "🏛️ Cosa visitare";
+    section.appendChild(heading2);
+
+    const list = document.createElement("ul");
+    list.style.textAlign = "left";
+
+    attractionsData.query.search.forEach(item => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.textContent = item.title;
+      link.href = "https://" + lang +
+        ".wikipedia.org/wiki/" +
+        encodeURIComponent(item.title.replace(/ /g, "_"));
+      link.target = "_blank";
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+
+    section.appendChild(list);
+    results.appendChild(section);
+      
     message.textContent = "🐼 Ecco la tua destinazione!";
   } catch(error) {
     message.textContent =
