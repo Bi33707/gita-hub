@@ -199,10 +199,37 @@ let favorites=getFavorites();
 let list=document.getElementById("favorites");
 list.innerHTML="";
 let t=currentLanguage();
+
 document.getElementById("message").textContent=favorites.length?t.list:t.none;
+
 favorites.forEach(place=>{
 let li=document.createElement("li");
-li.textContent="📍 "+place;
+li.style.margin="12px 0";
+li.style.padding="12px";
+li.style.background="#fff0f7";
+li.style.borderRadius="12px";
+
+let name=document.createElement("span");
+name.textContent="📍 "+place+" ";
+li.appendChild(name);
+
+let open=document.createElement("button");
+open.textContent="🔎 Apri";
+open.onclick=()=>{
+document.querySelector("input").value=place;
+searchDestination();
+};
+li.appendChild(open);
+
+let remove=document.createElement("button");
+remove.textContent="❌";
+remove.onclick=()=>{
+let updated=getFavorites().filter(city=>city!==place);
+localStorage.setItem("gitaHubFavorites",JSON.stringify(updated));
+showFavorites();
+};
+li.appendChild(remove);
+
 list.appendChild(li);
 });
 }
