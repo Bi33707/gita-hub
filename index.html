@@ -1,1 +1,65 @@
-PRIMO CODICE – GITA HUB
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e6007e">
+<title>Gita Hub 🐼</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff0f7;color:#333;text-align:center}
+header{background:#e6007e;color:white;padding:25px 15px;border-radius:0 0 25px 25px}
+.panda{font-size:75px}
+h1{margin:5px;font-size:32px}
+main{padding:25px 18px;max-width:500px;margin:auto}
+select,button{width:100%;padding:15px;margin:10px 0;border:0;border-radius:15px;font-size:17px}
+select{background:white;border:2px solid #e6007e}
+button{background:#e6007e;color:white;font-weight:bold}
+.card{background:white;padding:20px;border-radius:20px;margin-top:20px;box-shadow:0 3px 12px #e9b5ce}
+footer{padding:25px;color:#a04b79;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="panda">🐼</div>
+<h1>Gita Hub</h1>
+<p>Le tue avventure iniziano qui!</p>
+</header>
+<main>
+<h2 id="welcome">Benvenuto su Gita Hub!</h2>
+<select id="language" onchange="changeLanguage()">
+<option value="it">🇮🇹 Italiano</option>
+<option value="en">🇬🇧 English</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+<div class="card">
+<h2 id="title">Organizza la tua gita</h2>
+<button onclick="showMessage('Cerca una destinazione per la tua prossima avventura!')">📍 Cerca una destinazione</button>
+<button onclick="showMessage('Presto potrai organizzare le tue gite!')">🗓️ Organizza una gita</button>
+<button onclick="showMessage('Presto potrai salvare i tuoi luoghi preferiti!')">❤️ I miei preferiti</button>
+<p id="message">Scegli cosa vuoi fare!</p>
+</div>
+</main>
+<footer>Gita Hub 🐼 — Viaggiare insieme è più bello!</footer>
+<script>
+const translations={
+it:{welcome:"Benvenuto su Gita Hub!",title:"Organizza la tua gita",message:"Scegli cosa vuoi fare!"},
+en:{welcome:"Welcome to Gita Hub!",title:"Organize your trip",message:"Choose what you want to do!"},
+fr:{welcome:"Bienvenue sur Gita Hub !",title:"Organisez votre sortie",message:"Choisissez quoi faire !"},
+es:{welcome:"¡Bienvenido a Gita Hub!",title:"Organiza tu excursión",message:"¡Elige qué quieres hacer!"}
+};
+function changeLanguage(){
+let t=translations[document.getElementById("language").value];
+document.getElementById("welcome").textContent=t.welcome;
+document.getElementById("title").textContent=t.title;
+document.getElementById("message").textContent=t.message;
+}
+function showMessage(text){
+document.getElementById("message").textContent=text;
+}
+</script>
+</body>
+</html>
+
