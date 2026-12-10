@@ -361,26 +361,6 @@ async function searchDestination(){
       "Problema di connessione. Riprova tra poco.";
   }
 }
-async function discoverCities() {
-  const results = document.getElementById("results");
-  results.innerHTML = "";
-
-  const cities = [
-    "Parigi", "Londra", "Roma", "Venezia",
-    "Barcellona", "New York", "Tokyo",
-    "Amsterdam", "Praga", "Firenze",
-    "Napoli", "Lisbona",
-    "Milano", "Torino", "Bologna", "Verona",
-"Genova", "Palermo", "Bari", "Siena",
-"Monaco", "Vienna", "Berlino", "Madrid",
-"Roma", "Atene", "Bruxelles", "Copenaghen",
-"Stoccolma", "Oslo", "Dublino", "Edimburgo",
-"Istanbul", "Dubai", "Bangkok", "Singapore",
-"Seul", "Pechino", "Sydney", "Rio de Janeiro",
-"Buenos Aires", "Il Cairo","Tenerife", "Malaga", "Gibilterra",
-"Malta", "Ibiza",
-  ];
-  
 function searchTrattorie() {
   const place = getDestination();
   const message = document.getElementById("message");
@@ -414,6 +394,27 @@ function searchTrattorie() {
   window.location.href = url;
   message.textContent = "🚌 Ecco i mezzi pubblici di " + place;
 }
+  async function discoverCities() {
+  const results = document.getElementById("results");
+  results.innerHTML = "";
+
+  const cities = [
+    "Parigi", "Londra", "Roma", "Venezia",
+    "Barcellona", "New York", "Tokyo",
+    "Amsterdam", "Praga", "Firenze",
+    "Napoli", "Lisbona",
+    "Milano", "Torino", "Bologna", "Verona",
+"Genova", "Palermo", "Bari", "Siena",
+"Monaco", "Vienna", "Berlino", "Madrid",
+"Roma", "Atene", "Bruxelles", "Copenaghen",
+"Stoccolma", "Oslo", "Dublino", "Edimburgo",
+"Istanbul", "Dubai", "Bangkok", "Singapore",
+"Seul", "Pechino", "Sydney", "Rio de Janeiro",
+"Buenos Aires", "Il Cairo","Tenerife", "Malaga", "Gibilterra",
+"Malta", "Ibiza",
+  ];
+  
+
   const heading = document.createElement("h2");
   heading.textContent = "🌍 Città da scoprire";
   results.appendChild(heading);
