@@ -53,6 +53,9 @@ footer{padding:25px;color:#a04b79;font-size:13px}
   <button onclick="searchTrattorie()" style="margin-top:10px;">
 🍝 Cerca trattorie tipiche
 </button>
+  <button onclick="searchTransport()" style="margin-top:10px;">
+🚌 Come spostarsi
+  </button>
   <button onclick="discoverCities()">🌍 Scopri altre città</button>
 
 <button onclick="addFavorite()" id="favoriteButton">
@@ -392,6 +395,23 @@ function searchTrattorie() {
 
   window.open(url, "_blank");
   message.textContent = "🐼 Ecco le trattorie tipiche di " + place;
+}
+  function searchTransport() {
+  const place = getDestination();
+  const message = document.getElementById("message");
+
+  if (!place) {
+    message.textContent = "Prima scrivi una città!";
+    return;
+  }
+
+  const query = "trasporto pubblico autobus metro tram a " + place;
+
+  const url = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(query);
+
+  window.open(url, "_blank");
+  message.textContent = "🚌 Ecco i mezzi pubblici di " + place;
 }
   const heading = document.createElement("h2");
   heading.textContent = "🌍 Città da scoprire";
