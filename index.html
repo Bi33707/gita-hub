@@ -240,7 +240,94 @@ list.appendChild(li);
 });
 }
 
-function organizeTrip(){
+async function showWeather() {
+  const place = getDestination();
+  const message = document.getElementById("message");
+  const results = document.getElementById("results");
+
+  if (!place) {
+    message.textContent = "Prima scrivi una città!";
+    return;
+  }
+
+  message.textContent = "🐼 Cerco il meteo...";
+  results.innerHTML = "";
+
+  try {
+    const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+      encodeURIComponent(place) + "&count=1&language=it&format=json";
+
+    const geoResponse = await fetch(geoUrl);
+    const geoData = await geoResponse.json();
+
+    if (!geoData.results || geoData.results.length === 0) {
+      message.textContent = "Non trovo questa città!";
+      return;
+    }
+
+    const city = geoData.results[0];
+
+    const weatherUrl =
+      "https://api.open-meteo.com/v1/forecast?latitude=" +
+      city.latitude +
+      "&longitude=" +
+      city.longitude +
+      "&current=temperature_2m,apparent_temperature,weather_code" +
+      "&daily=temperature_2m_max,temperature_2m_min,weather_code" +
+      "&forecast_days=5&timezone=auto";
+
+    const weatherResponse = await fetch(weatherUrl);
+    const weather = await weatherResponse.json();
+
+    const descriptions = {
+      0: "☀️ Sereno",
+      1: "🌤️ Prevalentemente sereno",
+      2: "⛅ Parzialmente nuvoloso",
+      3: "☁️ Nuvoloso",
+      45: "🌫️ Nebbia",
+      48: "🌫️ Nebbia",
+      51: "🌦️ Pioviggine",
+      61: "🌧️ Pioggia",
+      63: "🌧️ Pioggia",
+      65: "🌧️ Pioggia forte",
+      71: "🌨️ Neve",
+      80: "🌦️ Rovesci",
+      95: "⛈️ Temporale"
+    };
+
+    let html = "<h2>🌤️ Meteo di " + city.name + "</h2>";
+
+    html += "<h3>" +
+      weather.current.temperature_2m + " °C</h3>";
+
+    html += "<p>" +
+      (descriptions[weather.current.weather_code] || "Meteo variabile") +
+      "</p>";
+
+    html += "<p>Percepiti: " +
+      weather.current.apparent_temperature + " °C</p>";
+
+    html += "<h3>Previsioni dei prossimi 5 giorni</h3>";
+
+    for (let i = 0; i < weather.daily.time.length; i++) {
+      html += "<p>" +
+        weather.daily.time[i] + " — " +
+        (descriptions[weather.daily.weather_code[i]] || "Variabile") +
+        " — Min " + weather.daily.temperature_2m_min[i] +
+        "°C / Max " + weather.daily.temperature_2m_max[i] +
+        "°C</p>";
+    }
+
+    html += '<p>Fonte meteo: <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></p>';
+
+    results.innerHTML = html;
+    message.textContent = "🐼 Ecco il meteo di " + city.name;
+
+  } catch (error) {
+    message.textContent = "Errore nel recupero del meteo. Riprova!";
+  }
+}
+  function organizeTrip(){
 document.getElementById("message").textContent=currentLanguage().tripMessage;
 }
 
