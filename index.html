@@ -50,6 +50,9 @@ footer{padding:25px;color:#a04b79;font-size:13px}
 <button onclick="searchDestination()" id="searchButton">
 📍 Cerca destinazione
 </button>
+  <button onclick="searchTrattorie()" style="margin-top:10px;">
+🍝 Cerca trattorie tipiche
+</button>
   <button onclick="discoverCities()">🌍 Scopri altre città</button>
 
 <button onclick="addFavorite()" id="favoriteButton">
@@ -373,7 +376,23 @@ async function discoverCities() {
 "Seul", "Pechino", "Sydney", "Rio de Janeiro",
 "Buenos Aires", "Il Cairo",
   ];
+  
+function searchTrattorie() {
+  const place = getDestination();
+  const message = document.getElementById("message");
 
+  if (!place) {
+    message.textContent = "Prima scrivi una città!";
+    return;
+  }
+
+  const query = "trattorie tipiche a " + place;
+  const url = "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(query);
+
+  window.open(url, "_blank");
+  message.textContent = "🐼 Ecco le trattorie tipiche di " + place;
+}
   const heading = document.createElement("h2");
   heading.textContent = "🌍 Città da scoprire";
   results.appendChild(heading);
