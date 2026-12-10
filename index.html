@@ -394,7 +394,7 @@ function searchTrattorie() {
   const url = "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent(query);
 
-  window.open(url, "_blank");
+  window.location.href = url;
   message.textContent = "🐼 Ecco le trattorie tipiche di " + place;
 }
   function searchTransport() {
@@ -411,7 +411,7 @@ function searchTrattorie() {
   const url = "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent(query);
 
-  window.open(url, "_blank");
+  window.location.href = url;
   message.textContent = "🚌 Ecco i mezzi pubblici di " + place;
 }
   const heading = document.createElement("h2");
